@@ -1,0 +1,2 @@
+spriteLayerID = "Instances"
+bubbleInstance = noone
