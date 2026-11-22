@@ -40,7 +40,7 @@ if curr_char < text_length[page] {
 }
 
 //-----[Skipping controls]-----
-if keyboard_check_pressed(next_key){
+if keyboard_check_pressed(next_key) or mouse_check_button_pressed(mb_left){
 	
 	if curr_char == text_length[page] {
 		
@@ -51,10 +51,10 @@ if keyboard_check_pressed(next_key){
 		} else {
 			//linking text for options
 			if option_count > 0 {
-				create_textbox(option_link_id[option_pos])
+				create_textbox(option_link_id[option_pos],true)
 			}
 			if goto != noone {
-				create_textbox(goto)
+				create_textbox(goto,true)
 			}
 			instance_destroy()
 		}
@@ -67,7 +67,7 @@ if keyboard_check_pressed(next_key){
 //-----[Drawing Portrait]-----
 
 //Portrait should be a list of tuples [person, x, y, scale, xflip(1 or -1)]
-if portrait != noone{
+/**if portrait != noone{
 	for (i = 0; i < array_length(portrait); i ++){
 		_p = portrait[i][0]
 		_px = portrait[i][1]
@@ -77,7 +77,7 @@ if portrait != noone{
 		draw_sprite_ext(_p, -1, _px, _py, _ps * _pxs, _ps, 0, c_white, 1)
 		
 	}
-}
+}*/
 
 //-----[Drawing textbox]-----
 draw_sprite_stretched(textbox_spr, 0 , tb_x, tb_y, tb_width, tb_height)
@@ -85,7 +85,9 @@ draw_sprite_stretched(textbox_spr, 0 , tb_x, tb_y, tb_width, tb_height)
 var curr_text = string_copy(text[page], 0, curr_char)
 
 draw_set_colour(text_color)
-draw_text_ext(tb_x + padding, tb_y + padding, curr_text, line_sep, line_width)
+draw_text_ext(tb_text_x, tb_text_y, curr_text, line_sep, line_width)
+
+draw_sprite_ext(portrait, -1, portrait_x, portrait_y, portrait_scale, portrait_scale, 0, c_white, 1)
 
 //-----[Drawing Nametag]-----
 
@@ -96,8 +98,8 @@ if nametag != ""{
 //-----[Drawing options]-----
 if curr_char == text_length[page] && page == page_number - 1 {
 	
-	option_pos += (keyboard_check_pressed(vk_down) - keyboard_check_pressed(vk_up))
-	option_pos = clamp(option_pos, 0, option_count-1)
+	//option_pos += (keyboard_check_pressed(vk_down) - keyboard_check_pressed(vk_up))
+	//option_pos = clamp(option_pos, 0, option_count-1)
 	
 	for (var op = 0; op < option_count; op++){
 		
@@ -105,17 +107,21 @@ if curr_char == text_length[page] && page == page_number - 1 {
 		var option_width = string_width(option[op]) + option_pad_h * 2
 		var option_height = string_height(option[op]) + option_pad_v * 2
 		
-		var option_x = tb_x + option_h_offset + (real(option_pos==op)*option_h_select_offset)
-		var option_y = tb_y - option_height*option_count + option_height*op
+		var option_x = tb_x + tb_width - option_width //+ (real(option_pos==op)*option_h_select_offset)
+		var option_y = tb_y + tb_height + option_height*option_count - option_height*(op+1)
 		
-		draw_sprite_stretched(spr_box, 0, option_x, option_y, option_width, option_height - 1)
+		draw_sprite_stretched(spr_txtbx, 0, option_x, option_y, option_width, option_height - 1)
 		
-		if option_pos == op {
-			draw_sprite(spr_select_arrow,0, tb_x, option_y + option_height/2)
-		}
+		//if option_pos == op {
+			//draw_sprite(spr_select_arrow,0, tb_x, option_y + option_height/2)
+		//}
 		
 		draw_set_color(c_white)
 		draw_text(option_x + option_pad_h, option_y + option_pad_v, option[op])
+		
+		if point_in_rectangle(mouse_x, mouse_y, option_x, option_y, option_x+option_width, option_y+option_height){
+			option_pos = op
+		}
 		
 		
 	}
