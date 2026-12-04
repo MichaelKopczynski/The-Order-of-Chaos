@@ -45,3 +45,14 @@ function create_textbox(_text_id, _force=false){
 		scr_dialogue(_text_id) // can just pass text_id if i dont go about the per-instance route
 	}
 }
+
+function destroy_textbox(){
+	if instance_exists(obj_textbox){
+		instance_destroy(obj_textbox)
+	}
+}
+
+function scr_start(_text_id){
+	destroy_textbox()
+	create_textbox(_text_id)
+}

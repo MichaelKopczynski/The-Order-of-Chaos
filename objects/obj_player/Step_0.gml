@@ -5,12 +5,21 @@ var keyRight = keyboard_check(ord("D")) or keyboard_check(vk_right)
 
 var collidersArr = [obj_collider]
 
-if (keyboard_check(keyLeft) and !instance_place(x-move_speed, y, collidersArr)) {
+if (keyLeft and !instance_place(x-move_speed, y, collidersArr)) {
 	x += -move_speed
-	//image_xscale = -1
+	image_xscale = -sprite_scale
+	image_speed = walking_speed
 }
 
-if (keyboard_check(keyRight) and !instance_place(x+move_speed, y, collidersArr)) {
+else if (keyRight and !instance_place(x+move_speed, y, collidersArr)) {
 	x += move_speed
-	//image_xscale = 1
+	image_xscale = sprite_scale
+	image_speed = walking_speed
 }
+
+else {
+	image_speed = 0
+	image_index = 0
+}
+
+

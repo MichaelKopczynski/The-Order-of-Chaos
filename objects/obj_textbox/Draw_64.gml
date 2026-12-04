@@ -28,7 +28,7 @@ if !setup{
 if curr_char < text_length[page] {
 	
 	if !audio_is_playing(sound_idx){
-		typing_sound = audio_play_sound(sound_idx, 1, 1)
+		//typing_sound = audio_play_sound(sound_idx, 1, 1)   //TODO
 	}
 	
 	curr_char += text_speed * (1 + keyboard_check(faster_key))
@@ -50,13 +50,18 @@ if keyboard_check_pressed(next_key) or mouse_check_button_pressed(mb_left){
 			curr_char = 0
 		} else {
 			//linking text for options
-			if option_count > 0 {
-				create_textbox(option_link_id[option_pos],true)
+			if option_count > 0{
+				if option_pos >=0 {
+					create_textbox(option_link_id[option_pos],true)
+					instance_destroy()
+				}
 			}
-			if goto != noone {
+			 else if goto != noone {
 				create_textbox(goto,true)
+				instance_destroy()
+			} else {
+				instance_destroy()
 			}
-			instance_destroy()
 		}
 	} else {
 		curr_char = text_length[page]
@@ -119,7 +124,7 @@ if curr_char == text_length[page] && page == page_number - 1 {
 		draw_set_color(c_white)
 		draw_text(option_x + option_pad_h, option_y + option_pad_v, option[op])
 		
-		if point_in_rectangle(mouse_x, mouse_y, option_x, option_y, option_x+option_width, option_y+option_height){
+		if point_in_rectangle(device_mouse_x_to_gui(0), device_mouse_y_to_gui(0), option_x, option_y, option_x+option_width, option_y+option_height){
 			option_pos = op
 		}
 		

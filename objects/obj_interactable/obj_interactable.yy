@@ -31,6 +31,7 @@
     {"$GMObjectProperty":"v2","%Name":"speechBubbleXOffset","filters":[],"listItems":[],"multiselect":false,"name":"speechBubbleXOffset","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"speechBubbleYOffset","filters":[],"listItems":[],"multiselect":false,"name":"speechBubbleYOffset","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"interactionRange","filters":[],"listItems":[],"multiselect":false,"name":"interactionRange","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
+    {"$GMObjectProperty":"v2","%Name":"dialogueTag","filters":[],"listItems":[],"multiselect":false,"name":"dialogueTag","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.0","varType":2,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
