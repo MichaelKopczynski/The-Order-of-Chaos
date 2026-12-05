@@ -6,8 +6,8 @@
   "name":"obj_ring",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Oli's",
+    "path":"folders/Objects/Oli's.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -27,7 +27,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_ring_table",
+    "path":"sprites/spr_ring_table/spr_ring_table.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }

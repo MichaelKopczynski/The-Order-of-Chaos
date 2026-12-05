@@ -1,5 +1,11 @@
 Things to add (hopefully in priority order)
 
+
+TODO:
+bedroom door func
+
+
+
 BUGS:
  - if you hover over a option, go away from it, then it makes you select that option when you click
 

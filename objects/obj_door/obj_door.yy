@@ -10,8 +10,8 @@
   "name":"obj_door",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Oli's",
+    "path":"folders/Objects/Oli's.yy",
   },
   "parentObjectId":null,
   "persistent":false,

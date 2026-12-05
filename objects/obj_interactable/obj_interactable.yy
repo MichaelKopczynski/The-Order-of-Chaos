@@ -10,8 +10,8 @@
   "name":"obj_interactable",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Util",
+    "path":"folders/Objects/Util.yy",
   },
   "parentObjectId":null,
   "persistent":false,
@@ -30,8 +30,9 @@
   "properties":[
     {"$GMObjectProperty":"v2","%Name":"speechBubbleXOffset","filters":[],"listItems":[],"multiselect":false,"name":"speechBubbleXOffset","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"speechBubbleYOffset","filters":[],"listItems":[],"multiselect":false,"name":"speechBubbleYOffset","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
-    {"$GMObjectProperty":"v2","%Name":"interactionRange","filters":[],"listItems":[],"multiselect":false,"name":"interactionRange","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0","varType":1,},
+    {"$GMObjectProperty":"v2","%Name":"interactionRange","filters":[],"listItems":[],"multiselect":false,"name":"interactionRange","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"10","varType":1,},
     {"$GMObjectProperty":"v2","%Name":"dialogueTag","filters":[],"listItems":[],"multiselect":false,"name":"dialogueTag","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"0.0","varType":2,},
+    {"$GMObjectProperty":"v2","%Name":"bubbleScale","filters":[],"listItems":[],"multiselect":false,"name":"bubbleScale","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"1","varType":0,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

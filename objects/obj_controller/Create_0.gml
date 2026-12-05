@@ -9,9 +9,11 @@ var inventory {
 	drawing = false
 	medicine = false
 	wrench = false
+	flower = false
 }
 
 var day1 {
-	talkedWithLandlord = false
+	seenRentSlip = false
+	seenNews1 = false
 }
 	

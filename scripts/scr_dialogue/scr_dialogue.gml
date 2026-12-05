@@ -21,12 +21,13 @@ function scr_dialogue(_textID){
 		#region utility
 		
 		case "front_door":
-		if !obj_controller.talkedWithLandlord{
-			scr_start("m1h_landlord")
+		if !obj_controller.seenRentSlip or !obj_controller.seenNews1{
+			scr_text("*I should check the mail first*")
 		} else {
 			room_goto(rm_outside)
 		}
 		break;
+		
 		
 		case "outside_door":
 		if !obj_controller.night {
@@ -49,11 +50,16 @@ function scr_dialogue(_textID){
 		scr_text("Be on your way, civilian.")
 		break;
 		
+		case "sid":
+		if obj_controller.day = 1 {
+			scr_start("m1h_sid")
+		}
+		break;
+		
 		case "lucy":
 		if obj_controller.day = 1 {
 			scr_start("m1s_lucy")
 		}
-		
 		break;
 		
 		
@@ -68,7 +74,7 @@ function scr_dialogue(_textID){
 		
 		
 		case "m1h_sid":
-		scr_text("*Sid sits at the table staring blankly at his colored pencils*")
+		scr_text("*Sid sits staring blankly at his colored pencils*")
 		scr_option("Not in a coloring mood today?", "m1h_sid-1")
 		break;
 		
