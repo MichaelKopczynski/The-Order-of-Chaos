@@ -3,7 +3,7 @@ gui_h = display_get_gui_height()
 gui_w = display_get_gui_width()
 
 //-----[Portraits]-----
-portrait = spr_other_portrait
+//portrait = spr_other_portrait
 portrait_x = 48
 portrait_y = 16
 portrait_scale = 2
@@ -24,7 +24,7 @@ line_width = tb_width - padding*2
 tb_x = margin
 tb_y = 0
 
-tb_text_x = 160 + padding
+tb_text_x = tb_x + padding
 tb_text_y = tb_y + padding
 
 //-----[Text Variables]-----

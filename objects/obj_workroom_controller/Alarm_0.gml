@@ -1,0 +1,17 @@
+//logic for the spawning 
+if obj_controller.day == 1 {
+	if completed >= 5 {
+		obj_controller.night = true	
+		obj_controller.workSuccess = true
+		room_goto(rm_work)
+	} else if failed >= 3 {
+		obj_controller.night = true	
+		obj_controller.workSuccess = false
+		room_goto(rm_work)
+	} else {
+		skillcheck = instance_create_depth(0,0,0,obj_skill_check)
+		skillcheck.width = random_range(0.2,0.3)
+		skillcheck.line_speed = day1speed
+	}
+	
+}

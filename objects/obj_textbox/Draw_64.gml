@@ -92,7 +92,7 @@ var curr_text = string_copy(text[page], 0, curr_char)
 draw_set_colour(text_color)
 draw_text_ext(tb_text_x, tb_text_y, curr_text, line_sep, line_width)
 
-draw_sprite_ext(portrait, -1, portrait_x, portrait_y, portrait_scale, portrait_scale, 0, c_white, 1)
+//draw_sprite_ext(portrait, -1, portrait_x, portrait_y, portrait_scale, portrait_scale, 0, c_white, 1)
 
 //-----[Drawing Nametag]-----
 

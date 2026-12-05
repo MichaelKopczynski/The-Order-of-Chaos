@@ -6,6 +6,7 @@ if viewingSlip {
 	if mouse_check_button_pressed(mb_left){
 		obj_controller.seenRentSlip = true
 		viewingSlip = false
+		create_textbox("rent_slip")
 	}
 }
 
