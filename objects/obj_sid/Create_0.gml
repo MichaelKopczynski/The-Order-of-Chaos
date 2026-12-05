@@ -1,6 +1,12 @@
 // Inherit the parent event
 event_inherited();
-image_speed = 0.01
+image_speed = 0.25
+
+if obj_controller.day == 1 {
+	sprite_index = spr_sid
+} else if obj_controller.day == 2 {
+	sprite_index = spr_sid_lying_down	
+}
 
 if obj_controller.night {
 	sprite_index = spr_sid_sleep	

@@ -17,7 +17,9 @@ itemsHUDxDiff = sprite_get_width(spr_HUD_item) * scaleHUD + padding
 
 #endregion
 
-day = 1
+ //reset to 1, 3 false, 2 true, then all falses in inv, and seen rent false
+
+day = 2 //1                   
 night = false
 seenNews = false
 workSuccess = false
@@ -30,16 +32,16 @@ var inventory {
 	
 	money = 63
 	ring = false
-	flower = false
+	flower = true //false
 	medicine = false
 	drawing = false
 	wrench = false
 }
 
-lucyLikes = true
+lucyLikes = false //true
 
 var day1 {
-	seenRentSlip = false
+	seenRentSlip = true //false
 }
 	
 	

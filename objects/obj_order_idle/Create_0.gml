@@ -10,4 +10,12 @@ if obj_controller.day == 1 {
 		x = 612
 		y = 71
 	}
+} else if obj_controller.day == 2 {
+	if obj_controller.night {
+		x = 341
+		y = 66
+	} else {
+		x = 206
+		y = 69
+	}
 }

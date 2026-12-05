@@ -8,8 +8,8 @@
   "name":"obj_outdoor_controller",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Util",
+    "path":"folders/Objects/Util.yy",
   },
   "parentObjectId":null,
   "persistent":false,

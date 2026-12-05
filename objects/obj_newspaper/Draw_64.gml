@@ -17,7 +17,7 @@ if viewing {
 	draw_sprite_ext(spr_news1, 0, newsx_pos, newsy_pos, news_scale, news_scale, 0, c_white, 1)
 	if mouse_check_button_pressed(mb_left){
 		viewing = false
-		obj_controller.seenNews1 = true
+		obj_controller.seenNews = true
 		visible = false
 	}
 }

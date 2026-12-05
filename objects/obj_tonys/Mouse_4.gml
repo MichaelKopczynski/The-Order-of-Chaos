@@ -1,5 +1,6 @@
 if !instance_exists(obj_textbox){
-	
+	create_textbox("tony")
+	/**
 	if obj_controller.day == 1{
 		
 		if obj_controller.night {
@@ -7,6 +8,6 @@ if !instance_exists(obj_textbox){
 		} else {
 			create_textbox("m1_tony")
 		}
-	}
+	}**/
 		
 }

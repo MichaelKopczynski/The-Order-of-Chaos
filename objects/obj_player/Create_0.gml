@@ -23,7 +23,7 @@ if room == rm_outside {
 		x = 50 
 	} else {
 		x = 696 
-		camera_set_view_pos(view_camera[0], 596, 0)
+		camera_set_view_pos(view_camera[0], 496, 0)
 		image_xscale = -sprite_scale
 	}	
 }
