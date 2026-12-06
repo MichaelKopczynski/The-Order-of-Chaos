@@ -6,9 +6,6 @@ Things to add (hopefully in priority order)
 TODO:
 
 - oh my god the neuron extraction is never explained
-
-- smiley talks after deactivation
-
 - reporting compensation
 
 - Dr.Menga lucy diaogue unprompted if forgiven the seoncd day
