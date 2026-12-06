@@ -4,6 +4,10 @@ if !obj_controller.seenRentSlip {
 	image_index = 0
 }
 
+if obj_controller.night {
+	instance_destroy() 
+}
+
 viewingSlip = false
 
 viewing = false

@@ -1,0 +1,1 @@
+if obj_controller.headTaken and image_index == 0 { image_index = 1}

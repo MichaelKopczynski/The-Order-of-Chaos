@@ -19,29 +19,42 @@ itemsHUDxDiff = sprite_get_width(spr_HUD_item) * scaleHUD + padding
 
  //reset to 1, 3 false, 2 true, then all falses in inv, and seen rent false
 
-day = 2 //1                   
+day = 1                   
 night = false
+
+talkedWithSid =false
 seenNews = false
 workSuccess = false
 
 byBedroomDoor = true
 byFrontDoor = true
 
-var inventory {
-	item_sprites = []
-	
-	money = 63
-	ring = false
-	flower = true //false
-	medicine = false
-	drawing = false
-	wrench = false
-}
+lucyLikes = true
 
-lucyLikes = false //true
+ringSold = false
+medicineTaken = false
+
+headTaken = false
+apprehensive = false
+
+sidFollowing = false
+smileyTurned = false
+smileyDeactivated = false
+
+
+item_sprites = []
+	
+money = 58
+ring = false
+flower = false
+medicine = false
+drawing = false
+wrench = false
+
+
 
 var day1 {
-	seenRentSlip = true //false
+	seenRentSlip = false
 }
 	
 	

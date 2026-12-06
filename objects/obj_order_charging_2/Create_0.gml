@@ -10,4 +10,6 @@ if obj_controller.day == 1 {
 	} else {
 		visible = false
 	}
+} else {
+	visible = false
 }

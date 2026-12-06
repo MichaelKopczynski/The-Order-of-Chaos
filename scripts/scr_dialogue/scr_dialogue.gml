@@ -6,33 +6,34 @@ function earn(_amount){
 
 function scr_dialogue(_textID){
 	switch(_textID){
-		case "test":
-		scr_text("test text.")
-		scr_text("next page")
-		scr_option("option 1", "test2")
-		scr_option("option 2", "close")
-		break;
 		
-		case "test2":
-		scr_text("yay")
-		break;
+		
+		
+		// '   "   "   
+		
+		#region utility
 		
 		case "close":
 		destroy_textbox()
 		break;
 		
-		
-		// ’   “   ”   
-		
-		#region utility
-		
 		case "bedroom_door":
-		if !obj_controller.night{
+		if !obj_controller.night {
 			scr_text("*I'm not tired*")
 		} else {
-			scr_text("Go to sleep?")
-			scr_option("yes", "next_day")
-			scr_option("no", "close")
+			if obj_controller.day < 5 {
+				scr_text("Go to sleep?")
+				scr_option("yes", "next_day")
+				scr_option("no", "close")
+			} else {
+				if obj_controller.money >= 1000{
+					scr_text("Hopefully the weekend will be kinder...")
+					scr_goto("ENDING - RICH")
+				} else {
+					scr_text("*Atlest you I get to sleep in a bed one last night*")
+					scr_goto("ENDING - BROKE")
+				}
+			}
 		}
 		break;
 		
@@ -42,7 +43,9 @@ function scr_dialogue(_textID){
 		break;
 		
 		case "front_door":
-		if !obj_controller.seenRentSlip or !obj_controller.seenNews{
+		if !obj_controller.talkedWithSid {
+			scr_text("*I should check on Sid before leaving*")
+		} else if !obj_controller.seenRentSlip or !obj_controller.seenNews{
 			scr_text("*I should check the mail first*")
 		} else {
 			obj_controller.byBedroomDoor = false
@@ -93,11 +96,14 @@ function scr_dialogue(_textID){
 		
 		#endregion
 		
+		#region characters
+		
 		case "order_default":
 		scr_text("Be on your way, civilian.")
 		break;
 		
 		case "sid":
+		obj_controller.talkedWithSid = true
 		if obj_controller.day == 1 {
 			if obj_controller.night {
 				scr_start("n1_sid")
@@ -110,6 +116,24 @@ function scr_dialogue(_textID){
 			} else {
 				scr_start("m2_sid")
 			}
+		} else if obj_controller.day == 3 {
+			if obj_controller.night {
+				scr_start("n3_sid")
+			} else {
+				scr_start("m3_sid")
+			}
+		} else if obj_controller.day == 4 {
+			if obj_controller.night {
+				scr_start("n1_sid")
+			} else {
+				if obj_controller.medicineTaken {
+					scr_start("m4_sid")
+				} else {
+					scr_start("m4_sid_perish")
+				}
+			}
+		} else if obj_controller.day == 5 {
+			scr_start("m5_sid")	
 		}
 		break;
 		
@@ -126,7 +150,27 @@ function scr_dialogue(_textID){
 			} else {
 				scr_start("m2_lucy_dislike")	
 			}
+		} else if obj_controller.day == 3 {
+			if obj_controller.night {
+				if obj_controller.lucyLikes {
+					scr_start("n3_lucy")	
+				} else {
+					scr_start("n3_lucy_negative")	
+				}
+			} else {
+				if obj_controller.lucyLikes {
+					scr_start("m3_lucy")	
+				} else {
+					scr_start("m3_lucy_negative")	
+				}
+			}
+		} else if obj_controller.day == 4 {
+			scr_start("n4_lucy")
+		} else if obj_controller.day == 5 {
+			scr_start("m5_lucy")
 		}
+		
+		
 		break;
 		
 		case "smiley":
@@ -134,6 +178,12 @@ function scr_dialogue(_textID){
 			scr_start("m1_smiley")
 		} else if obj_controller.day == 2 {
 			scr_start("m2_smiley")
+		} else if obj_controller.day == 3 {
+			scr_start("m3_smiley")
+		} else if obj_controller.day == 4 {
+			scr_start("m4_smiley")
+		} else if obj_controller.day == 5 {
+			scr_start("m5_smiley")
 		}
 		break;
 		
@@ -151,12 +201,40 @@ function scr_dialogue(_textID){
 			} else {
 				scr_start("m2_tony")
 			}
+		} else if obj_controller.day == 3 {
+			if obj_controller.night {
+				scr_start("n3_tony")
+			} else {
+				scr_start("m3_tony")
+			}
+		} else if obj_controller.day == 4 {
+			if obj_controller.night {
+				scr_start("n4_tony")
+			} else {
+				if obj_controller.headTaken {
+					scr_start("m4_tony-head")
+				} else {
+					scr_start("m4_tony")
+				}
+			}
+		} else if obj_controller.day == 5 {
+			if obj_controller.night {
+				scr_start("n5_tony")
+			} else {
+				scr_start("m5_tony")
+			}
 		}
 		break;
 		
+		case "sae":
+		scr_start("n3_sae")
+		break;
+		
+		#endregion
+		
 		//scr_text("No model ever carries money or valuables on their persons. However, The Order offers a financial incentive in exchange for information.") //MAX LENGTH
 		
-		#region day 1
+		#region DAY 1
 		// -------------------------- [DAY 1] ---------------------------------------
 		
 		
@@ -195,7 +273,7 @@ function scr_dialogue(_textID){
 		break;
 		
 		case "m1_smiley-1":
-		scr_text("We, The Order, of course! I am smiley, an Order representative.")
+		scr_text("We, The Order, of course! I am Smiley, an Order representative.")
 		scr_option("Are you human?", "m1_smiley-1-1")
 		scr_option("Goodbye", "close")
 		break;
@@ -282,7 +360,7 @@ function scr_dialogue(_textID){
 		
 		case "m1_tony":
 		scr_text("Got it all set up for you in there, don't screw it up.")
-		scr_option("ok", "workroom")
+		scr_option("Ok", "workroom")
 		break;
 		
 		case "n1_tony":
@@ -309,7 +387,7 @@ function scr_dialogue(_textID){
 		#region DAY 2
 		
 		case "m2_sid":
-		scr_text("Still not feeling any better... I think I’m gonna lie down a little longer")
+		scr_text("Still not feeling any better... I think I'm gonna lie down a little longer")
 		scr_text("*He needs to get medicine soon...*")
 		break;
 		
@@ -354,7 +432,7 @@ function scr_dialogue(_textID){
 		break;
 		
 		case "m2_lucy-1-1":
-		scr_text("Oh that's the pharmacist right? She hasn’t come by for a few days.")
+		scr_text("Oh that's the pharmacist right? She hasn't come by for a few days.")
 		scr_text("Nice woman, treats us like human beings")
 		scr_option("Us?", "m2_lucy-1-1-1")
 		scr_option("Let me know if you see her.", "m2_lucy-1-1-2")
@@ -381,7 +459,7 @@ function scr_dialogue(_textID){
 		break;
 		
 		case "m2_lucy-1-2-1":
-		scr_text("Me? Not yet. But they’re locking up people on the street for whatever justifiable reason they can find.")
+		scr_text("Me? Not yet. But they're locking up people on the street for whatever justifiable reason they can find.")
 		scr_text("Anyways, you should probably get going before you draw any more attention.")
 		scr_option("Ok", "close")
 		break;
@@ -395,12 +473,12 @@ function scr_dialogue(_textID){
 		
 		case "m2_lucy_dislike":
 		scr_text("Care for a flow- oh its you, should I go ahead and get lost?")
-		scr_option("Listen, I’m sorry", "m2_lucy_dislike-1")
+		scr_option("Listen, I'm sorry", "m2_lucy_dislike-1")
 		scr_option("Yeah, you should.", "m2_lucy_dislike-2")
 		break;
 		
 		case "m2_lucy_dislike-1":
-		scr_text("It’s whatever. It happens... I guess.")
+		scr_text("It's whatever. It happens... I guess.")
 		obj_controller.lucyLikes = true
 		scr_option("I'll take a flower ($5)", "m2_lucy-2")
 		scr_option("Goodbye", "close")
@@ -427,7 +505,7 @@ function scr_dialogue(_textID){
 		break;
 		
 		case "n2-arrested":
-		scr_text("DEATH TO THE ORDER!! THE BEATING HEARTS WILL OVERCOME!")
+		scr_text("DEATH TO THE ORDER!! THE BEATING HEARTS WILL PREVAIL!")
 		scr_option("What?","n2-arrested-1")
 		break;
 		
@@ -447,11 +525,12 @@ function scr_dialogue(_textID){
 		
 		#endregion
 		
+		
 		#region DAY 3
 		
 		case "m3_sid":
 		scr_text("mm-")
-		scr_text("*He's gotten worse. He won't go much longer without medicine.")
+		scr_text("*He's gotten worse. He won't go much longer without medicine*")
 		break;
 		
 		
@@ -459,6 +538,7 @@ function scr_dialogue(_textID){
 		scr_text("Hello! Is there anything we can do for you?")
 		scr_option("What's up with the power?", "m3_smiley-1")
 		scr_option("I have someone to report", "m2_smiley-2")
+		scr_option("Goodbye.", "close")
 		break;
 		
 		case "m3_smiley-1":
@@ -474,25 +554,25 @@ function scr_dialogue(_textID){
 		
 		
 		case "m3_lucy":
-		scr_text("Hey! I was hoping you’d come by, I got word of Dr.Menga")
+		scr_text("Hey! I was hoping you'd come by, I got word of Dr.Menga")
 		scr_option("What happened?", "m3_lucy-1")
 		scr_option("Goodbye", "close")
 		break;
 		
 		case "m3_lucy-1":
-		scr_text("Don’t worry, she's ok. She skipped town a few days ago.")
+		scr_text("Don't worry, she's ok. She skipped town a few days ago.")
 		scr_text("Apparently the bots were on her ass for abetting or something.")
 		scr_option("Abetting who?", "m3_lucy-1-1")
 		scr_option("She had medicine for my son...", "m3_lucy-1-2")
 		break;
 		
 		case "m3_lucy-1-1":
-		scr_text("Can’t tell you right now. We’ll talk later, ok?")
+		scr_text("Can't tell you right now. We'll talk later, ok?")
 		scr_option("Ok.", "close")
 		break;
 		
 		case "m3_lucy-1-2":
-		scr_text("Hmm, there might be a way to get it. We’ll talk later, ok?")
+		scr_text("Hmm, there might be a way to get it. We'll talk later, ok?")
 		scr_option("Ok.", "close")
 		break;
 		
@@ -535,6 +615,7 @@ function scr_dialogue(_textID){
 		scr_text("Oh, right- I heard that before Dr. Menga left she gave as much as she could to The Beating Hearts.")
 		scr_option("The terrorist group?", "n3_lucy-2-1")
 		scr_option("Where are they?", "n3_lucy-2-2")
+		break;
 		
 		case "n3_lucy-2-1":
 		scr_text("To some...")
@@ -543,22 +624,514 @@ function scr_dialogue(_textID){
 		
 		case "n3_lucy-2-2":
 		scr_text("I heard they're in the city. I've been on the lookout but haven't seen anything.")
-		scr_text("I do know that Sae was allegedly running supply for them. She's probably you're best bet. Or last resort.")
+		scr_text("I do know that Sae over there was allegedly running supply for them. She's probably you're best bet. Or last resort.")
 		scr_option("Ok", "close")
 		break;
 		
 		case "n3_lucy_negative":
-		scr_text("")
+		scr_text("Can you just leave me alone?")
+		scr_option("Look I'm sorry", "n3_lucy_negative-1")
+		scr_option("Yep", "close")
+		break;
+		
+		case "n3_lucy_negative-1":
+		scr_text("Is this the part where I'm supposed to forgive and forget?")
+		scr_option("You don't have to.", "n3_lucy_negative-1-1")
+		scr_option("Nevermind.", "close")
+		break;
+		
+		case "n3_lucy_negative-1-1":
+		scr_text("Whatever. I'm not one for grudges anyway. Have a little more empathy next time, yeah?")
+		obj_controller.lucyLikes = true
+		scr_option("Do you know where Dr. Menga is?", "n3_lucy_negative-1-1-1")
+		scr_option("Goodbye", "close")
+		break;
+		
+		case "n3_lucy_negative-1-1-1":
+		scr_text("Not in the past few days. Heard she bailed town after giving her stock to The Beating Hearts.")
+		scr_option("The terrorist group?", "n3_lucy-2-1")
+		scr_option("Where are they?", "n3_lucy-2-2")
+		break;
 		
 		
+		case "n3_sae":
+		scr_text("Need sum?")
+		scr_option("Medicine", "n3_sae-1")
+		scr_option("A tool", "n3_sae-2")
+		break;
+		
+		case "n3_sae-1":
+		scr_text("It'll cost ya.")
+		scr_option("How much?", "n3_sae-1-1")
+		scr_option("It's not yours", "n3_sae-1-2")
+		break;
+		
+		case "n3_sae-1-1":
+		scr_text("What you got?")
+		if obj_controller.money >= 50 {
+			scr_option("$50?","n3_sae-1-1-1")
+		}
+		if obj_controller.ring {
+			scr_option("A ring","n3_sae-1-1-2")
+		}
+		if obj_controller.flower {
+			scr_option("A flower","n3_sae-1-1-3")
+		}
+		scr_option("Goodbye", "close")
+		break;
+		
+		case "n3_sae-1-1-1":
+		scr_text("$90. Take it or leave it")
+		if obj_controller.money >= 90 {
+			scr_option("Ok ($90)","n3_sae-1-1-1-1")
+		}
+		scr_option("Any other option?", "n3_sae-1-1-1-2")
+		break;
+		
+		case "n3_sae-1-1-1-1":
+		scr_text("Pleasure.")
+		earn(-90)
+		obj_controller.medicine = true
+		array_push(obj_controller.item_sprites, spr_HUD_medicine)
+		break;
+		
+		case "n3_sae-1-1-1-2":
+		scr_text("If money ain't your language, happy to trade with you. Been itching for some jewlery heheh.")
+		break;
+		
+		case "n3_sae-1-1-2":
+		scr_text("Hmm... I'll take it.")
+		obj_controller.ring = false
+		obj_controller.ringSold = true
+		temp = [];
+		for (i=0; i< array_length(obj_controller.item_sprites); i++){
+			if obj_controller.item_sprites[i] != spr_HUD_ring {
+				array_push(temp, obj_controller.item_sprites[i])	
+			}
+		}
+		obj_controller.item_sprites = temp 
+		obj_controller.medicine = true
+		array_push(obj_controller.item_sprites, spr_HUD_medicine)
+		break;
+		
+		case "n3_sae-1-1-3":
+		scr_text("What do I look like, a charity?")
+		break;
+		
+		case "n3_sae-1-2":
+		scr_text("Sure looks like it is")
+		scr_option("Whatever, how much?", "n3_sae-1-1")
+		scr_option("Some nerve.", "close")
+		break;
+		
+		case "n3_sae-2":
+		scr_text("A wrench is all I got.")
+		scr_option("I'll take it", "n3_sae-2-1")
+		scr_option("Nevermind", "close")
+		break;
+		
+		case "n3_sae-2-1":
+		scr_text("What you got?")
+		if obj_controller.money >= 50 {
+			scr_option("$50?","n3_sae-2-1-1")
+		}
+		if obj_controller.ring {
+			scr_option("A ring","n3_sae-1-1-2")
+		}
+		if obj_controller.flower {
+			scr_option("A flower","n3_sae-1-1-3")
+		}
+		scr_option("Goodbye", "close")
+		break;
+		
+		case "n3_sae-2-1-1":
+		scr_text("$75. Take it or leave it")
+		if obj_controller.money >= 75 {
+			scr_option("Ok ($75)","n3_sae-2-1-1-1")
+		}
+		scr_option("Any other option?", "n3_sae-1-1-1-2")
+		break;
+		
+		case "n3_sae-2-1-1-1":
+		scr_text("Pleasure.")
+		earn(-75)
+		obj_controller.wrench = true
+		array_push(obj_controller.item_sprites, spr_HUD_wrench)
+		break;
+		
+		
+		
+		case "n3_sid":
+		if obj_controller.medicine {
+			if !obj_controller.medicineTaken {
+				scr_text("*Sid takes the medicine groggily and falls back asleep*")
+				obj_controller.medicineTaken = true
+				temp = [];
+				for (i=0; i< array_length(obj_controller.item_sprites); i++){
+					if obj_controller.item_sprites[i] != spr_HUD_medicine {
+						array_push(temp, obj_controller.item_sprites[i])	
+					}
+				}
+				obj_controller.item_sprites = temp
+			} else {
+				scr_text("*Best to let him sleep*")
+			}
+		} else {
+			scr_text("*His breathing is shallow and weak. He needs medicine.*")
+		}
+		break;
+			
 		
 		#endregion
 		
 		
+		#region DAY 4
+		
+		case "m4_sid_perish":
+		scr_text("...")
+		scr_option("Sid?", "m4_sid_perish-1")
+		break;
+		
+		case "m4_sid_perish-1":
+		scr_text("...")
+		scr_option("Buddy?", "m4_sid_perish-1-1")
+		break; 
+		
+		case "m4_sid_perish-1-1":
+		scr_text("...")
+		scr_option("...", "m4_sid_perish-1-1-1")
+		break;
+		
+		case "m4_sid_perish-1-1-1":
+		scr_text("...")
+		scr_option("...I'm sorry", "ENDING - LOSS")
+		break;
+		
+		case "m4_sid":
+		scr_text("*Sid is sitting up and looking better already*")
+		scr_option("feeling better champ?", "m4_sid-1")
+		break;
+		
+		case "m4_sid-1":
+		scr_text("Yeah! Dr. Menga to the rescue!")
+		scr_text("I think I'm gonna make her a drawing")
+		scr_option("I'm sure she'll love it...", "close")
+		break;
+		
+		
+		case "m4_smiley":
+		scr_text("Hello! Is there anything we can do for you?")
+		scr_option("The powers still out?", "m4_smiley-1")
+		scr_option("I have someone to report", "m4_smiley-2")
+		scr_option("What happened by the charging station?", "m4_smiley-3")
+		scr_option("Goodbye.", "close")
+		break;
+		
+		case "m4_smiley-1":
+		scr_text("Yes, we are doing our very best to restore the power and order you deserve!")
+		scr_text("Please keep an eye out for anything suspicious and report back to us!")
+		scr_option("Ok", "close")
+		break;
+		
+		case "m4_smiley-2":
+		scr_text("We appreciate your duty reporting suspicious activity. Who would you like to report?")
+		scr_option("The girl selling flowers", "m2_smiley-2-1")
+		scr_option("A lady named Sae", "m2_smiley-2-1")
+		scr_option("Nevermind", "close")
+		break;
+		
+		case "m4_smiley-3":
+		scr_text("Early in the morning as the first shift was deployed, a member of The Beating Hearts ambushed the sole patroller.")
+		scr_text("Fear not, we have deployed more safety bots to this area and will find those responsible. Keep an eye out for suspicious activity!")
+		scr_option("Ok", "close")
+		break;
+		
+		
+		case "dismantled":
+		scr_text("*Theres still good parts on this guy")
+		scr_option("Take", "dismantled-take")
+		scr_option("Leave", "close")
+		break;
+		
+		case "dismantled-take":
+		obj_controller.headTaken = true
+		array_push(obj_controller.item_sprites, spr_HUD_head)
+		destroy_textbox()
+		break;
+		
+		case "m4_tony":
+		scr_text("Bad news. Aint got nothing to work on today.")
+		scr_option("What?", "m4_tony-1")
+		break;
+		
+		case "m4_tony-1":
+		scr_text("No client, no serivce. No service, no payment. Sorry pal.")
+		scr_option("I need the money...", "m4_tony-1-1")
+		break;
+		
+		case "m4_tony-1-1":
+		scr_text("Unless you have your own junk to work on, you're outta luck my friend.")
+		scr_option("hmm...", "outside")
+		break;
+		
+		case "m4_tony-head":
+		scr_text("You got your own junk to work on? Better hope its worth something")
+		scr_option("...", "workroom")
+		break;
+		
+		case "n4_tony":
+		temp = [];
+		for (i=0; i< array_length(obj_controller.item_sprites); i++){
+			if obj_controller.item_sprites[i] != spr_HUD_head {
+				array_push(temp, obj_controller.item_sprites[i])	
+			}
+		}
+		obj_controller.item_sprites = temp
+		if obj_controller.workSuccess {
+			scr_text("That junk was a gold mine, Heres a little bonus.")
+			obj_controller.money += 300
+		} else {
+			scr_text("I'm not paying you to come in and break things. Get outta here.")
+		}
+		scr_goto("outside")
+		break;
+		
+		
+		case "n4_lucy":
+		scr_text("Hey Oli, I want you to meet Ian and Christina")
+		scr_option("Hello", "n4_lucy-1")
+		scr_option("Who are these people?", "n4_lucy-1")
+		break;
+		
+		case "n4_lucy-1":
+		scr_text("They're part of The Beating Hearts.")
+		scr_option("Oh wow", "n4_lucy-1-1")
+		scr_option("Oh no", "n4_lucy-1-2")
+		break;
+		
+		case "n4_lucy-1-1":
+		global.apprehensive = false;
+		destroy_textbox()
+		break;
+		
+		case "n4_lucy-1-2":
+		global.apprehensive = true;
+		destroy_textbox()
+		break;
+		
+		case "tbh":
+		if global.apprehensive {
+			scr_start("tbh_app")
+		} else {
+			scr_start("tbh_greet")
+		}
+		break;
+		
+		case "tbh_greet":
+		scr_text("It's nice to meet you Oli.")
+		scr_option("Did you guys take out the power?", "n4_lucy-1-1-1")
+		scr_option("Did you guys dismantle that bot?", "n4_lucy-1-1-2")
+		break;
+		
+		case "tbh_app":
+		scr_text("Don't worry, most of what you've heard isn't true.")
+		scr_option("Did you guys take out the power?", "n4_lucy-1-1-1")
+		scr_option("Did you guys dismantle that bot?", "n4_lucy-1-1-2")
+		break;
+		
+		case "n4_lucy-1-1-1":
+		scr_text("Not us, but that was The Beating Hearts, yes.")
+		scr_text("It was part of a bigger effort to get endangered people out of the city.")
+		scr_option("Where do you take them?", "n4_lucy-1-1-1-1")
+		break;
+		
+		case "n4_lucy-1-1-2":
+		if global.apprehensive {
+			scr_text("Ok yeah maybe some things were in fact true-")
+		} else {
+			scr_text("Yes that was us.")	
+		}
+		scr_text("We're trying to keep The Order scattered to help get endangered people out of the city.")
+		scr_option("Where do you take them?", "n4_lucy-1-1-1-1")
+		break;
+		
+		case "n4_lucy-1-1-1-1":
+		scr_text("Wherever we can manage. Safe houses, friend's places. We do what we can to help.")
+		scr_option("Anyway you could help me meet my rent?", "n4_lucy-1-1-1-1-1")
+		scr_option("Is there any room for me and my son?", "n4_lucy-1-1-1-1-2")
+		break;
+		
+		case "n4_lucy-1-1-1-1-1":
+		scr_text("Unfortunately no. We live off of hope and favors. Favors like that of your friend, Dr. Menga.")
+		scr_option("Is there anywhere for me and my son?", "n4_lucy-1-1-1-1-2")
+		break;
+		
+		case "n4_lucy-1-1-1-1-2":
+		scr_text("Right now we can only take those in danger, anyone who currently has a target on their back.")
+		scr_option("Well, what if I put a target on my back?", "n4_lucy-1-1-1-1-2-1")
+		scr_option("We're about to be kicked out...", "n4_lucy-1-1-1-1-2-1-1")
+		break;
+		
+		case "n4_lucy-1-1-1-1-2-1":
+		scr_text("Hmm...")
+		scr_text("Have you given thought about maybe joining The Beating Hearts yourself? You've got the spirit.")
+		scr_option("I'm listening...", "n4_lucy-1-1-1-1-2-1-1")
+		break;
+		
+		case "n4_lucy-1-1-1-1-2-1-1":
+		scr_text("How about this. You do us a favor and we'll make sure you and your son are on the next bus out. Deal?")
+		scr_option("What's the favor?", "n4_lucy-1-1-1-1-2-1-1-1")
+		break;
+		
+		case "n4_lucy-1-1-1-1-2-1-1-1":
+		scr_text("You're a mechanic yes? We need to study a cpu from those weird helper bots.")
+		scr_text("They're not as simple as the defense bots. It takes a trained hand to get it out without breaking it.")
+		scr_option("Ok... Deal.", "n4_lucy-1-1-1-1-2-1-1-1-1")
+		break;
+		
+		case "n4_lucy-1-1-1-1-2-1-1-1-1":
+		scr_text("You'll want a wrench from Sae to make getting into the back panel a little easier.")
+		scr_text("Extract it in the morning and meet Lucy at her spot. Good luck.")
+		break;
+		
+		
+		//we live off of favors like your friend Dr.Menga
+		
+		case "n4_lucy_negative":
+		break;
+		
+		#endregion
+		
+		
+		#region DAY 5
+		
+		case "m5_sid":
+		if obj_controller.sidFollowing {
+			destroy_textbox()	
+		} else {
+			scr_text("I finished my drawing for Dr. Menga! Could you give it to her?")
+			scr_option("How about we both go!", "m5_sid-1")
+			scr_option("I'm sure she'll come around...", "m5_sid-2")
+		}
+		break;
+		
+		case "m5_sid-2":
+		scr_text("Aw, ok")
+		break;
+		
+		case "m5_sid-1":
+		scr_text("Really? Yay!")
+		obj_controller.sidFollowing = true;
+		break;
+		
+		
+		case "m5_smiley":
+		scr_text("Hello! Is there anything we can do for you?")
+		scr_option("I saw something in the Alley! (Attempt to take out CPU)", "m5_smiley-1")
+		scr_option("I have someone to report", "m5_smiley-2") //TODO ADD CHRISTINA AND IAN
+		scr_option("Goodbye.", "close")
+		break;
+		
+		case "m5_smiley-2":
+		scr_text("We appreciate your duty reporting suspicious activity. Who would you like to report?")
+		scr_option("The girl selling flowers", "m2_smiley-2-1")
+		scr_option("A lady named Sae", "m2_smiley-2-1")
+		scr_option("They're named Christina and Ian", "m2_smiley-2-1")
+		scr_option("Nevermind", "close")
+		break;
+		
+		case "m5_smiley-1":
+		obj_controller.smileyTurned = true;
+		destroy_textbox()
+		break;
+		
+		case "m5_smiley_fail":
+		scr_text("HALT. I have detected you tampering with my shell, you are under arrest by order of The Order.")
+		scr_goto("ENDING - 20 WATTS")
+		break;
+		
+		case "m5_smiley_success":
+		scr_text("*After carefully extracting the CPU, the Smiley goes still.")
+		break;
 		
 		
 		
+		case "m5_lucy":
+		if obj_controller.sidFollowing and obj_controller.smileyDeactivated {
+			scr_text("Ready to go? Got your kid and the CPU? Lets go.")
+			scr_goto("ENDING - TBH")
+		} else {
+			scr_text("Well c'mon and get Sid and the CPU so we can get outta here!")
+		}
+		break;
 		
+		
+		
+		case "m5_tony":
+		scr_text("Hello there Oli.")
+		scr_text("We were hoping you would come in today.")
+		scr_option("Who are you?", "m5_tony-1")
+		scr_option("Where is Tony?", "m5_tony-2")
+		break;
+		
+		case "m5_tony-1":
+		scr_text("I am Jolly, an Order representative.")
+		scr_goto("m5_tony-2")
+		break;
+		
+		case "m5_tony-2":
+		scr_text("Tony was found with stolen property. He has been dismissed. The Order will be running Tony's now.")
+		scr_option("What does The Order need a cheap mechanic shop for?", "m5_tony-2-1")
+		scr_option("What should I do?", "m5_tony-2-2")
+		break;
+		
+		case "m5_tony-2-2":
+		scr_text("With your expertise with breaking down machines, we want your assistance with the break down of organic computing material.")
+		scr_option("organic computing material?", "m5_tony-2-1-1")
+		break;
+		
+		case "m5_tony-2-1":
+		scr_text("The Order has recently acquired a large surplus of organic computing material. Locations like this are perfect for extraction!")
+		scr_option("organic computing material?", "m5_tony-2-1-1")
+		break;
+		
+		case "m5_tony-2-1-1":
+		scr_text("Why thats our lovely term for the brain matter we are repurpousing! And you will get to help!")
+		scr_option("What?! Absolutely not.", "m5_tony-2-1-1-1")
+		scr_option("...How much is the pay?", "m5_tony-2-1-1-1-2")
+		break;
+		
+		case "m5_tony-2-1-1-1":
+		scr_text("Oh what a shame... Well, I sure hope you and that cute boy Sid can figure out another way to pay that rent by tonight...")
+		scr_option("Goodbye", "m5_tony-2-1-1-1-1")
+		scr_option("...How much is the pay?", "m5_tony-2-1-1-1-2")
+		break;
+		
+		case "m5_tony-2-1-1-1-2":
+		scr_text("I'm sure you will be more than pleased.")
+		scr_option("Ok...", "workroom")
+		scr_option("Goodbye", "m5_tony-2-1-1-1-1")
+		break;
+		
+		case "m5_tony-2-1-1-1-1":
+		room_goto(rm_outside)
+		break;
+		
+		case "n5_tony":
+		if obj_controller.workSuccess {
+			scr_text("Oh bravo! Enjoy your compensation.")
+			obj_controller.money += 2500
+		} else {
+			scr_text("That was a tough one, but you will get the hang of it! Here is compensation for your time.")
+			obj_controller.money += 1000
+		}
+		scr_goto("outside")
+		break;
+		
+		#endregion
+		
+		
+		#region ENDINGS
 		
 		case "ENDING - 20 WATTS":
 		//TODO: room logic
@@ -576,5 +1149,20 @@ function scr_dialogue(_textID){
 		scr_text("And output")
 		scr_text("Input")
 		scr_text("Output")
+		
+		case "ENDING - LOSS":
+		break;
+		
+		
+		case "ENDING - TBH":
+		break;
+		
+		case "ENDING - RICH":
+		break;
+		
+		case "ENDING - BROKE":
+		break;
+		
+		#endregion
 	}
 }

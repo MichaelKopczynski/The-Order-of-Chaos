@@ -18,4 +18,14 @@ if obj_controller.day == 1 {
 		x = 206
 		y = 69
 	}
+} else if obj_controller.night {
+	instance_destroy()
+	
+} else if obj_controller.day == 3 {
+	x = 504
+	y = 68
+
+} else if obj_controller.day == 4 {
+	x = 296
+	y = 70
 }
