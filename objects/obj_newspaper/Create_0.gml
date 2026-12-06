@@ -8,6 +8,34 @@ if obj_controller.night {
 	instance_destroy() 
 }
 
+target_sprite = noone
+
+switch obj_controller.day {
+	
+	case 1:
+	target_sprite = spr_news1
+	break;
+	
+	case 2:
+	target_sprite = spr_newspaper2
+	break;
+	
+	case 3:
+	target_sprite = spr_newspaper3
+	break;
+	
+	case 4:
+	target_sprite = spr_newspaper4
+	break;
+	
+	case 5:
+	target_sprite = spr_newspaper5
+	break;
+	
+}
+
+
+
 viewingSlip = false
 
 viewing = false

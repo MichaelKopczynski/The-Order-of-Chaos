@@ -40,7 +40,7 @@ text_color = c_white
 
 setup = false
 
-sound_idx = noone
+sound_idx = snd_dialogue
 typing_sound = noone
 
 //-----[Name Tag]-----

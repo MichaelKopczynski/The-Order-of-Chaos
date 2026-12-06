@@ -12,10 +12,10 @@ if nametag != "" {
 }
 
 
-//-----[Drawing setup]-----
+//-----[Drawing setup]----- 
 if !setup{
 	setup = true
-	draw_set_font(Font1)
+	draw_set_font(fnt_HUD)
 	draw_set_valign(fa_top)
 	draw_set_halign(fa_left)
 	
@@ -28,7 +28,7 @@ if !setup{
 if curr_char < text_length[page] {
 	
 	if !audio_is_playing(sound_idx){
-		//typing_sound = audio_play_sound(sound_idx, 1, 1)   //TODO
+		typing_sound = audio_play_sound(sound_idx, 1, 1)   //TODO
 	}
 	
 	curr_char += text_speed * (1 + keyboard_check(faster_key))

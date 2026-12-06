@@ -11,6 +11,16 @@ function scr_dialogue(_textID){
 		
 		// '   "   "   
 		
+		
+		case "cheat":
+		if !instance_exists(obj_fade) {
+			obj_controller.ending = 3
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_loss
+		}
+		
+		
+		
 		#region utility
 		
 		case "close":
@@ -39,7 +49,8 @@ function scr_dialogue(_textID){
 		
 		case "next_day":
 			obj_controller.byBedroomDoor = true
-			room_goto(rm_between)
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_between
 		break;
 		
 		case "front_door":
@@ -133,7 +144,11 @@ function scr_dialogue(_textID){
 				}
 			}
 		} else if obj_controller.day == 5 {
-			scr_start("m5_sid")	
+			if obj_controller.night {
+				scr_start("n1_sid")
+			} else {
+				scr_start("m5_sid")
+			}
 		}
 		break;
 		
@@ -183,7 +198,11 @@ function scr_dialogue(_textID){
 		} else if obj_controller.day == 4 {
 			scr_start("m4_smiley")
 		} else if obj_controller.day == 5 {
-			scr_start("m5_smiley")
+			if obj_controller.smileyDeactivated {
+				scr_text("*Best not draw attention to him*")	
+			} else {
+				scr_start("m5_smiley")
+			}
 		}
 		break;
 		
@@ -520,7 +539,7 @@ function scr_dialogue(_textID){
 		
 		case "n2-arrested_3rd":
 		scr_text("You have impeded justice, The Order now places you under arrest.")
-		scr_goto("ENDING - 20 WATTS")
+		scr_goto("ENDING - ARREST")
 		break;
 		
 		#endregion
@@ -984,8 +1003,9 @@ function scr_dialogue(_textID){
 		break;
 		
 		case "n4_lucy-1-1-1-1-2-1-1-1":
-		scr_text("You're a mechanic yes? We need to study a cpu from those weird helper bots.")
-		scr_text("They're not as simple as the defense bots. It takes a trained hand to get it out without breaking it.")
+		scr_text("You're a mechanic, yes? We need to study a cpu from those weird similing helper bots.")
+		scr_text("They're not as simple as the defense bots. They're made from... organic computing material. Or whatever they call it now.")
+		scr_text("It takes a trained hand to get it out without breaking it.")
 		scr_option("Ok... Deal.", "n4_lucy-1-1-1-1-2-1-1-1-1")
 		break;
 		
@@ -1047,7 +1067,7 @@ function scr_dialogue(_textID){
 		
 		case "m5_smiley_fail":
 		scr_text("HALT. I have detected you tampering with my shell, you are under arrest by order of The Order.")
-		scr_goto("ENDING - 20 WATTS")
+		scr_goto("ENDING - ARREST")
 		break;
 		
 		case "m5_smiley_success":
@@ -1149,18 +1169,38 @@ function scr_dialogue(_textID){
 		scr_text("And output")
 		scr_text("Input")
 		scr_text("Output")
-		
-		case "ENDING - LOSS":
 		break;
 		
 		
+		
+		case "ENDING - LOSS":
+			obj_controller.ending = 0
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_loss
+		break;
+		
+		case "ENDING - ARREST":
+			obj_controller.ending = 1
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_loss
+		break;
+		
 		case "ENDING - TBH":
+			obj_controller.ending = 2
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_loss
 		break;
 		
 		case "ENDING - RICH":
+			obj_controller.ending = 4
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_loss
 		break;
 		
 		case "ENDING - BROKE":
+			obj_controller.ending = 3
+			fadeout = instance_create_depth(0,0,-9999, obj_fade)
+			fadeout.target_room = rm_loss
 		break;
 		
 		#endregion

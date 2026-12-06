@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Scenes",
-    "path":"folders/Sprites/Scenes.yy",
+    "name":"UI",
+    "path":"folders/Sprites/Scenes/UI.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

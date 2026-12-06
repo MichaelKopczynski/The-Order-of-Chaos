@@ -1,5 +1,7 @@
 head = layer_get_id("Assets_2")
+brain = layer_get_id("Assets_3")
 layer_set_visible(head, false)
+layer_set_visible(brain, false)
 
 if obj_controller.day == 1{
 	create_textbox("workroom_hint")	
@@ -23,3 +25,4 @@ day4speed = 0.026
 day5speed = 0.03
 
 if obj_controller.day == 4 { layer_set_visible(head, true) }
+if obj_controller.day == 5 { layer_set_visible(brain, true) }

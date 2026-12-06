@@ -51,6 +51,9 @@ medicine = false
 drawing = false
 wrench = false
 
+ending = -1
+// 0 = sid perishes , 1 = arrested, 2 = win w/ the beating hearts, 3= loss broke, 4 = win at what cost
+
 
 
 var day1 {

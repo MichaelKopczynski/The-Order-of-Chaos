@@ -5,14 +5,16 @@ Things to add (hopefully in priority order)
 
 TODO:
 
-- Start screen
-- End conditions
-- ? Sid perish
+- oh my god the neuron extraction is never explained
+
+- smiley talks after deactivation
 
 - reporting compensation
 
-- Newspaper
-   -appears at night?
+- Dr.Menga lucy diaogue unprompted if forgiven the seoncd day
+- wrench
+
+
    
    
 run thoughts:a
@@ -22,7 +24,7 @@ run thoughts:a
 -? need option to not take sid / have it not be an option if the proposal was never made i.e. never talked to lucy.
 - Maybe a lucy check if you get past day 3 saying you cant go back up without talking with her...
 -? additional report ian and christina 
--? need Jolly sprite in place of Frank
+
 
 - get lost makes you not able to get flower?
 - shouldn't have option to break smiley or take sid out if lucy dislikes
@@ -33,24 +35,24 @@ BUGS:
  - if you hover over a option, go away from it, then it makes you select that option when you click
 
 - repeat dialogues cause many flowers :halo20: / medicine 
-- small text before reciept
+
+
 
 Should implement
 - feedback for skillchecks
 - typing sound
-
-- taking robot head has risk
-
 - death condition with detainee 
 
+
+
+
+Non necessary improvements
+- taking robot head has risk
 - not just microwave
 - move around bots
 - rose in vase
 - reporting lucy funcitonality
 
-
-Non necessary improvements
-- make the beating heart dialogue easier to follow (seperate lucy & tbh?)
 - graffitti 
 - walking patrollers
 - parallax for bricks in window and bricks in alleys
